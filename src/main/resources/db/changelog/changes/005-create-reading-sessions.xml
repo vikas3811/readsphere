@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="005" author="readsphere">
+        <createTable tableName="reading_sessions">
+
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="book_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Set automatically on insert -->
+            <column name="started_at" type="TIMESTAMP" defaultValueComputed="NOW()"/>
+
+            <!-- NULL while session is active -->
+            <column name="ended_at" type="TIMESTAMP"/>
+
+            <column name="pages_read" type="INT" defaultValueNumeric="0"/>
+
+            <!-- Primary recommendation signal — 0.00 to 100.00 -->
+            <column name="completion_rate" type="DECIMAL(5,2)" defaultValueNumeric="0.0"/>
+
+            <!-- Minutes spent reading -->
+            <column name="session_duration" type="INT" defaultValueNumeric="0"/>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="reading_sessions"
+                baseColumnNames="user_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_sessions_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="reading_sessions"
+                baseColumnNames="book_id"
+                referencedTableName="books"
+                referencedColumnNames="id"
+                constraintName="fk_sessions_book"/>
+
+    </changeSet>
+
+</databaseChangeLog>

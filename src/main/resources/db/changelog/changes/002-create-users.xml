@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="002" author="readsphere">
+        <createTable tableName="users">
+
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Bridge between Firebase and our DB -->
+            <column name="firebase_uid" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="full_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- One email = one account -->
+            <column name="email" type="VARCHAR(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <!-- Optional — user sets in profile -->
+            <column name="dob" type="DATE"/>
+
+            <!-- Auto-set by @CreationTimestamp in entity -->
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="NOW()"/>
+
+            <!-- FK to subscription_plans — NULL means FREE -->
+            <column name="plan_id" type="BIGINT"/>
+
+        </createTable>
+
+        <!-- FK constraint — plan_id must exist in subscription_plans -->
+        <addForeignKeyConstraint
+                baseTableName="users"
+                baseColumnNames="plan_id"
+                referencedTableName="subscription_plans"
+                referencedColumnNames="id"
+                constraintName="fk_users_plan"/>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="007" author="readsphere">
+        <createTable tableName="physical_purchase_links">
+
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- One-to-One with books -->
+            <column name="book_id" type="BIGINT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <!-- Amazon, Flipkart etc. -->
+            <column name="vendor_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Redirect URL -->
+            <column name="purchase_url" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Base price — discount applied in service layer -->
+            <column name="price" type="DECIMAL(8,2)"/>
+
+            <!-- Admin can disable broken links -->
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"/>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="physical_purchase_links"
+                baseColumnNames="book_id"
+                referencedTableName="books"
+                referencedColumnNames="id"
+                constraintName="fk_purchase_link_book"/>
+
+    </changeSet>
+
+</databaseChangeLog>

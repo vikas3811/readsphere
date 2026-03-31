@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="004" author="readsphere">
+        <createTable tableName="book_content">
+
+            <column name="id" type="BIGSERIAL" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- One-to-One with books — UNIQUE enforces the One-to-One -->
+            <column name="book_id" type="BIGINT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <!-- Used to calculate completion_rate -->
+            <column name="total_pages" type="INT">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Full book — subscription required -->
+            <column name="content_url" type="VARCHAR(500)"/>
+
+            <!-- First chapter — free for all users -->
+            <column name="preview_url" type="VARCHAR(500)"/>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="book_content"
+                baseColumnNames="book_id"
+                referencedTableName="books"
+                referencedColumnNames="id"
+                constraintName="fk_book_content_book"/>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Order matters — tables with FKs must come after the tables they reference -->
+    <include file="db/changelog/changes/001-create-subscription-plans.xml"/>
+    <include file="db/changelog/changes/002-create-users.xml"/>
+    <include file="db/changelog/changes/003-create-books.xml"/>
+    <include file="db/changelog/changes/004-create-book-content.xml"/>
+    <include file="db/changelog/changes/005-create-reading-sessions.xml"/>
+    <include file="db/changelog/changes/006-create-reading-progress.xml"/>
+    <include file="db/changelog/changes/007-create-physical-purchase-links.xml"/>
+    <include file="db/changelog/changes/008-create-recommendations.xml"/>
+    <include file="db/changelog/changes/009-seed-subscription-plans.xml"/>
+
+</databaseChangeLog>

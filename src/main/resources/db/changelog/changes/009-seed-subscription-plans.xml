@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="009" author="readsphere">
+
+        <insert tableName="subscription_plans">
+            <column name="name" value="FREE"/>
+            <column name="price" valueNumeric="0.00"/>
+            <column name="books_per_month" valueNumeric="2"/>
+            <column name="can_download" valueBoolean="false"/>
+            <column name="discount_percent" valueNumeric="0"/>
+            <column name="description" value="2 books per month, preview access only"/>
+        </insert>
+
+        <insert tableName="subscription_plans">
+            <column name="name" value="BASIC"/>
+            <column name="price" valueNumeric="99.00"/>
+            <column name="books_per_month" valueNumeric="5"/>
+            <column name="can_download" valueBoolean="false"/>
+            <column name="discount_percent" valueNumeric="5"/>
+            <column name="description" value="5 books per month, 5% off physical purchases"/>
+        </insert>
+
+        <insert tableName="subscription_plans">
+            <column name="name" value="PLUS"/>
+            <column name="price" valueNumeric="199.00"/>
+            <column name="books_per_month" valueNumeric="10"/>
+            <column name="can_download" valueBoolean="false"/>
+            <column name="discount_percent" valueNumeric="10"/>
+            <column name="description" value="10 books per month, bookmarks, 10% off physical"/>
+        </insert>
+
+        <insert tableName="subscription_plans">
+            <column name="name" value="PRO"/>
+            <column name="price" valueNumeric="399.00"/>
+            <column name="books_per_month" valueNumeric="-1"/>
+            <column name="can_download" valueBoolean="true"/>
+            <column name="discount_percent" valueNumeric="15"/>
+            <column name="description" value="Unlimited reads, offline download, 15% off physical"/>
+        </insert>
+
+        <insert tableName="subscription_plans">
+            <column name="name" value="PREMIUM"/>
+            <column name="price" valueNumeric="699.00"/>
+            <column name="books_per_month" valueNumeric="-1"/>
+            <column name="can_download" valueBoolean="true"/>
+            <column name="discount_percent" valueNumeric="25"/>
+            <column name="description" value="Unlimited reads, offline download, 25% off physical"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
